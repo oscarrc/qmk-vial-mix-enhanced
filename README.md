@@ -19,37 +19,18 @@ Use standard Vial to edit the keymap and assign the supplied custom keycodes.
 Changing the full set of trackpad settings requires a Vial build with MIX
 Trackpad support. The firmware runs independently once configured.
 
-## Install
+## Flashing
 
-Download the [MIX Enhanced UF2](firmware/cube_studio_mix_vial.uf2)
-and use the **same file for both halves**. Unplug USB power before connecting
-or disconnecting the split cable.
+Use any of these methods to enter the bootloader:
 
-1. With both halves working, open Vial and select **File → Save current layout**
-   to back up your `.vil` file. Save a separate layout for each USB connection
-   if you keep different layouts per half. A different firmware build can reset
-   the saved layout.
-2. With the split cable still connected, move the computer’s USB cable to the
-   **right half**. Check that both halves type. In the Vial desktop app, choose
-   **Security → Reboot to bootloader** and hold the keys shown in the unlock
-   dialog. Copy the Enhanced UF2 to the `RPI-RP2` drive for the right half.
-3. When the drive disappears, unplug USB power and disconnect the split cable.
-   Hold the **left half’s physical Esc key** while plugging that half into the
-   computer. Copy the same Enhanced UF2 to `RPI-RP2`. Holding Esc at plug-in
-   enters Bootmagic and resets saved settings on that half.
-4. Unplug USB power, reconnect the split cable, and plug either half into the
-   computer. In Vial, select **File → Load saved layout** to restore your backup.
-   Check the keys, encoders, and trackpad.
+- Double-tap the controller’s reset button.
+- Hold the left half’s top-left `Esc` key while plugging in USB. This resets
+  saved Vial settings on that half.
+- Hold the layer 3 key (`Space` next to `Right Ctrl`) and press `Esc`.
 
-If the halves already have different firmware and the Vial unlock combo is
-unavailable, use the hardware reset or BOOTSEL procedure for your controller.
-With a physical reset button, the MIX firmware supports two presses within
-500 ms. For a controller with BOOTSEL, hold it while plugging that half into
-the computer. [CUBE_STUDIO flashing guide](https://cubekb.com/wiki/guides/flash-firmware)
-
-To return to stock, flash the original manufacturer firmware on both halves
-and restore your original `.vil` backup.
-[Download the original UF2 from CUBE_STUDIO](https://github.com/Felixm12138/qmk-vial-mix/blob/941c454b93d3b1a94732e0e0c159f0ace720b7c1/firmware/cube_studio_mix_vial.uf2).
+Copy the [MIX Enhanced UF2](firmware/cube_studio_mix_vial.uf2) to the
+`RPI-RP2` drive. The half reboots after copying. Flash both halves with the
+same file.
 
 ## Build from source
 
