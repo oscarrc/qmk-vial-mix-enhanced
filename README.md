@@ -1,8 +1,19 @@
 # MIX Enhanced firmware
 
-Vial-QMK firmware for the wired CUBE_STUDIO MIX with RP2040 controllers
-and a Cirque trackpad on the right half.
+![Keyboard](https://img.shields.io/badge/Keyboard-MIX-black)
+![Firmware](https://img.shields.io/badge/Firmware-QMK%20%2B%20Vial-blue)
+![Controller](https://img.shields.io/badge/Controller-RP2040-green)
 
+Vial-QMK firmware for the **CUBE_STUDIO MIX** wired split keyboard (RP2040), with the right-hand Cirque trackpad, a rotary encoder on each half and a 128×32 OLED on the left half.
+
+## Features
+
+* Wired split: plug USB-C into either half; the halves are linked by cable
+* Cirque trackpad (right): tap = left click, top-right tap = right click, circular scroll along the edge
+* A roller (EC11 encoder) on each half
+* Left OLED: MIX logo, layer number (00–15), Caps Lock
+* Live remapping in Vial, 16 layers
+  
 ## What changed
 
 - Configure pointer speed, acceleration, smoothing, orientation, touch sensitivity,
@@ -22,6 +33,27 @@ Trackpad support. The firmware runs independently once configured.
 ## Firmware download
 
 [Download MIX Enhanced](firmware/cube_studio_mix_vial.uf2).
+
+## Keymap
+
+| Layer | Access | Contents |
+| --- | --- | --- |
+| 0 Base | — | Number row + QWERTY |
+| 1 Fn | hold left `MO 1` | F1–F12,`- = [ ]` |
+| 2 Sym | hold right `MO 2` | Shifted symbols `! @ # … { } < > ?` |
+| 3 | hold the `Space` next to RCtrl (tap = space) | `Esc`: bootloader; `Tab`: clear Vial settings (EEPROM) |
+
+**Rollers**
+
+| Layer | Left | Right |
+| --- | --- | --- |
+| 0 | Volume | Scroll |
+| 1 | Volume | Page Up · Down |
+| 2, 3 | Volume | Arrow Up · Down |
+
+**Remapping in Vial**
+
+Open the [Vial](https://get.vial.today) app or [vial.rocks](https://vial.rocks) to remap live. The unlock combo is **Esc + Backspace + thumb Space + Enter**.
 
 ## Flashing
 
@@ -70,7 +102,6 @@ The firmware builds from the pinned source. Host tests exercise pointer
 behavior, split synchronization, settings persistence, and the HID protocol.
 Pointer movement and tap-to-click were confirmed on one physical MIX with an
 earlier Enhanced build.
-Full hardware validation is pending.
 
 Based on the [CUBE_STUDIO MIX firmware](https://github.com/Felixm12138/qmk-vial-mix)
 and [Vial-QMK](https://github.com/vial-kb/vial-qmk).
