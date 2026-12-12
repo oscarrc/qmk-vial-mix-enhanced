@@ -19,6 +19,12 @@ Use standard Vial to edit the keymap and assign the supplied custom keycodes.
 Changing the full set of trackpad settings requires a Vial build with MIX
 Trackpad support. The firmware runs independently once configured.
 
+## Firmware downloads
+
+- [MIX](firmware/cube_studio_mix_vial.uf2) is the original CUBE_STUDIO firmware.
+- [MIX Enhanced](firmware/cube_studio_mix_enhanced_vial.uf2) adds configurable
+  trackpad behavior and Automatic Mouse Layer.
+
 ## Flashing
 
 Use any of these methods to enter the bootloader:
@@ -28,9 +34,8 @@ Use any of these methods to enter the bootloader:
   saved Vial settings on that half.
 - Hold the layer 3 key (`Space` next to `Right Ctrl`) and press `Esc`.
 
-Copy the [MIX Enhanced UF2](firmware/cube_studio_mix_vial.uf2) to the
-`RPI-RP2` drive. The half reboots after copying. Flash both halves with the
-same file.
+Copy your chosen UF2 to the `RPI-RP2` drive. The half reboots after copying.
+Flash both halves with the same file.
 
 ## Build from source
 
@@ -58,7 +63,8 @@ docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e SKIP_GIT=yes -e QMK_U
 printf '%s\n' "$mix_build/.build/cube_studio_mix_vial.uf2"
 ```
 
-This builds the Enhanced firmware as `cube_studio_mix_vial.uf2`. Vial-QMK
+QMK outputs the Enhanced build as `cube_studio_mix_vial.uf2`. The prebuilt
+Enhanced download is named `cube_studio_mix_enhanced_vial.uf2`. Vial-QMK
 generates a build ID, so a fresh build can have a different checksum.
 
 ## Verification and credits
