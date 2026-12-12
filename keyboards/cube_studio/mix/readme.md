@@ -10,7 +10,7 @@ Ported from the current ZMK layout:
 - Four default layers: Base, Fn, Symbols, and the original Bluetooth layer as a wired placeholder layer. Vial dynamic keymap is set to 16 layers.
 - One EC11 encoder per half
 - Left-hand 0.91-inch SSD1306 128x32 I2C OLED (address 0x3C), showing layer 00-15 and Caps Lock status
-- Cirque Pinnacle trackpad on the right half over SPI, in relative mode with tap, secondary tap, and side scroll enabled
+- Cirque Pinnacle trackpad on the right half over SPI. The Enhanced Vial build uses absolute mode for configurable tapping, click zones, and scrolling.
 - Vial unlock combo matching the ZMK boot combo positions: `0`, `11`, `54`, `53`
 
 Pin mapping lives in `keyboard.json`. Both halves use the same column pin order; the right half is mirrored in the layout matrix coordinates instead of by reversing GPIO pins.
@@ -45,7 +45,20 @@ The OLED is mounted vertically with the connector at the bottom. The Vial keymap
 
 The original ZMK build had wireless, display, and Cirque pointing support. This QMK/Vial build keeps wireless out and supports the right-hand Cirque SPI trackpad and left-hand OLED.
 
-Build:
+## Trackpad mode
+
+In stock relative mode, the Cirque chip calculates movement, taps, and scroll.
+MIX Enhanced uses absolute position and contact data to implement configurable
+gestures in firmware. This can change how taps and scrolling feel. Both modes
+poll the sensor every 10 ms. With USB connected to the left half, Enhanced adds
+a split transfer for each pointing tick. End-to-end latency still needs a
+side-by-side hardware comparison.
+
+## Build
+
+Follow the [build instructions](../../../README.md#build-from-source) to prepare
+the pinned Vial-QMK checkout and apply the [MIX patch](patches/vial-qmk.patch).
+Then build the Vial target from that checkout:
 
 ```bash
 make cube_studio/mix:vial
