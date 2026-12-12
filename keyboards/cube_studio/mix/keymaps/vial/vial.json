@@ -287,5 +287,80 @@
                                ]
                 },
     "encoder":  true,
-    "lighting":  "none"
+    "lighting":  "none",
+  "vial": {
+    "mix_trackpad": 1
+  },
+  "customKeycodes": [
+    {
+      "name": "Trackpad Toggle",
+      "title": "Trackpad Toggle",
+      "shortName": "Trackpad\nToggle"
+    },
+    {
+      "name": "Pointer Speed +",
+      "title": "Pointer Speed +",
+      "shortName": "Pointer\nSpeed\n+"
+    },
+    {
+      "name": "Pointer Speed −",
+      "title": "Pointer Speed −",
+      "shortName": "Pointer\nSpeed\n−"
+    },
+    {
+      "name": "Touch Sensitivity +",
+      "title": "Touch Sensitivity +",
+      "shortName": "Touch\nSensitivity\n+"
+    },
+    {
+      "name": "Touch Sensitivity −",
+      "title": "Touch Sensitivity −",
+      "shortName": "Touch\nSensitivity\n−"
+    },
+    {
+      "name": "Precision Mode",
+      "title": "Precision Mode",
+      "shortName": "Precision\nMode"
+    },
+    {
+      "name": "Scroll Mode",
+      "title": "Scroll Mode",
+      "shortName": "Scroll\nMode"
+    },
+    {
+      "name": "Tap Click Toggle",
+      "title": "Tap Click Toggle",
+      "shortName": "Tap\nClick\nToggle"
+    },
+    {
+      "name": "Natural Scroll Toggle",
+      "title": "Natural Scroll Toggle",
+      "shortName": "Natural\nScroll\nToggle"
+    },
+    {
+      "name": "Auto Mouse Toggle",
+      "title": "Auto Mouse Toggle",
+      "shortName": "Auto\nMouse\nToggle"
+    },
+    {
+      "name": "Scrolling Toggle",
+      "title": "Scrolling Toggle",
+      "shortName": "Scrolling\nToggle"
+    },
+    {
+      "name": "Scroll Speed +",
+      "title": "Scroll Speed +",
+      "shortName": "Scroll\nSpeed\n+"
+    },
+    {
+      "name": "Scroll Speed −",
+      "title": "Scroll Speed −",
+      "shortName": "Scroll\nSpeed\n−"
+    },
+    {
+      "name": "Mouse Layer Hold",
+      "title": "Mouse Layer Hold",
+      "shortName": "Mouse\nLayer\nHold"
+    }
+  ]
 }
