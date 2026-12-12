@@ -70,9 +70,9 @@ Flash both halves with the same file.
 ## Build from source
 
 The keyboard source lives in [keyboards/cube_studio/mix](keyboards/cube_studio/mix).
-The [Vial-QMK patch](firmware/vial-qmk.patch) wires the Cirque driver to the MIX
-trackpad code and adds the Automatic Mouse Layer changes. Build on Linux with
-Git and Docker. From the root of this checkout, run:
+The [Vial-QMK patch](keyboards/cube_studio/mix/patches/vial-qmk.patch) wires the
+Cirque driver to the MIX trackpad code and adds the Automatic Mouse Layer changes.
+Build on Linux with Git and Docker. From the root of this checkout, run:
 
 ```sh
 mix_overlay="$PWD"
@@ -84,7 +84,7 @@ git -C "$mix_build" switch --detach FETCH_HEAD
 git -C "$mix_build" submodule update --init --recursive --depth 1
 mkdir -p "$mix_build/keyboards/cube_studio"
 cp -R "$mix_overlay/keyboards/cube_studio/mix" "$mix_build/keyboards/cube_studio/"
-git -C "$mix_build" apply "$mix_overlay/firmware/vial-qmk.patch"
+git -C "$mix_build" apply "$mix_overlay/keyboards/cube_studio/mix/patches/vial-qmk.patch"
 
 mix_image=ghcr.io/qmk/qmk_cli@sha256:b7d7fa8fb4432b569931de5ad59098cb788f440ed61a62c5126746b71aee0f4a
 docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e SKIP_GIT=yes -e QMK_USERSPACE= \
