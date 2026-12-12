@@ -19,11 +19,9 @@ Use standard Vial to edit the keymap and assign the supplied custom keycodes.
 Changing the full set of trackpad settings requires a Vial build with MIX
 Trackpad support. The firmware runs independently once configured.
 
-## Firmware downloads
+## Firmware download
 
-- [MIX](firmware/cube_studio_mix_vial.uf2) is the original CUBE_STUDIO firmware.
-- [MIX Enhanced](firmware/cube_studio_mix_enhanced_vial.uf2) adds configurable
-  trackpad behavior and Automatic Mouse Layer.
+[Download MIX Enhanced](firmware/cube_studio_mix_vial.uf2).
 
 ## Flashing
 
@@ -34,15 +32,15 @@ Use any of these methods to enter the bootloader:
   saved Vial settings on that half.
 - Hold the layer 3 key (`Space` next to `Right Ctrl`) and press `Esc`.
 
-Copy your chosen UF2 to the `RPI-RP2` drive. The half reboots after copying.
+Copy the UF2 to the `RPI-RP2` drive. The half reboots after copying.
 Flash both halves with the same file.
 
 ## Build from source
 
 The keyboard source lives in [keyboards/cube_studio/mix](keyboards/cube_studio/mix).
-The [Vial-QMK patch](firmware/vial-qmk.patch) adds the Cirque sample hook and
-Automatic Mouse Layer changes to the pinned base. Build on Linux with Git
-and Docker. From the root of this checkout, run:
+The [Vial-QMK patch](firmware/vial-qmk.patch) wires the Cirque driver to the MIX
+trackpad code and adds the Automatic Mouse Layer changes. Build on Linux with
+Git and Docker. From the root of this checkout, run:
 
 ```sh
 mix_overlay="$PWD"
@@ -63,15 +61,15 @@ docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e SKIP_GIT=yes -e QMK_U
 printf '%s\n' "$mix_build/.build/cube_studio_mix_vial.uf2"
 ```
 
-QMK outputs the Enhanced build as `cube_studio_mix_vial.uf2`. The prebuilt
-Enhanced download is named `cube_studio_mix_enhanced_vial.uf2`. Vial-QMK
+The Vial target builds MIX Enhanced as `cube_studio_mix_vial.uf2`. Vial-QMK
 generates a build ID, so a fresh build can have a different checksum.
 
 ## Verification and credits
 
 The firmware builds from the pinned source. Host tests exercise pointer
 behavior, split synchronization, settings persistence, and the HID protocol.
-Pointer movement and tap-to-click were confirmed on one physical MIX.
+Pointer movement and tap-to-click were confirmed on one physical MIX with an
+earlier Enhanced build.
 Full hardware validation is pending.
 
 Based on the [CUBE_STUDIO MIX firmware](https://github.com/Felixm12138/qmk-vial-mix)
